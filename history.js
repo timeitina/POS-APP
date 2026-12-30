@@ -22,3 +22,8 @@ $('copyLast').onclick=()=>{if(!requiredOrderFields())return;const c=$('customer'
 $('cancelEdit').onclick=()=>{if(confirm('放棄目前修改？'))resetDraft();};$('closeHistory').onclick=()=>$('historyDialog').close();for(const id of historyFilterIds)$(id).addEventListener('input',id.includes('DateFilter')||id.includes('EndFilter')||id==='deliveryFilter'?historyFilterChanged:renderHistory);$('clearFilters').onclick=()=>{for(const id of historyFilterIds)$(id).value='';renderHistory();};$('selectAll').onchange=()=>{for(const o of visibleOrders())if($('selectAll').checked)checkedOrders.add(o.id);else checkedOrders.delete(o.id);renderHistory();};switchPage();
 
 $('cancelCopy').onclick=()=>{if(!copySnapshot)return;const s=copySnapshot;resetDraft();cart=s.cart;editingOrder=s.editingOrder;$('orderNote').value=s.note;$('deliveryDate').value=s.date;$('customer').value=s.customer;previousCustomer=s.customer;$('editNotice').textContent=s.notice;$('editNotice').hidden=editingOrder===null;$('cancelEdit').hidden=editingOrder===null;$('saveOrder').textContent=editingOrder===null?'儲存訂單':'儲存修改';$('cartDialog').close();total();customerMode();render();};
+
+// Keep the native date picker, but render a compact locale-independent label.
+function syncDateDisplays(){for(const input of document.querySelectorAll(".date-control input")){input.previousElementSibling.textContent=input.value?input.value.replaceAll("-","/"):input.getAttribute("aria-label");input.parentElement.classList.toggle("has-date",!!input.value);}}
+for(const input of document.querySelectorAll(".date-control input")){input.addEventListener("input",syncDateDisplays);input.addEventListener("change",syncDateDisplays);}
+$("clearFilters").addEventListener("click",syncDateDisplays);syncDateDisplays();
