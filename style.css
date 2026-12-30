@@ -14,3 +14,31 @@ body{color:#354B35}header,button,button.secondary,#bottomNav a.active,#editNotic
 #editCustomer[readonly]{background:#edf0eb;color:#52654D;cursor:default}#restoreCounts .record{display:flex;justify-content:space-between;gap:12px}#backupStatus{overflow-wrap:anywhere}
 #backupChoices label,#restoreCounts label{display:flex;align-items:center;gap:8px;margin:8px 0}#backupHint,#restoreHint{font-size:13px;color:#914D42}button:disabled{opacity:.5;cursor:not-allowed}
 header{padding-top:calc(20px + env(safe-area-inset-top));padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}#bottomNav{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);height:calc(var(--nav-height) + env(safe-area-inset-bottom))}#orderFooter{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.message-symbol{display:inline-grid;place-items:center;border:2px solid #82967B;color:#526F4B;width:42px;height:42px;border-radius:50%;font-size:26px;margin-bottom:12px}#emptyCartDialog{width: min(320px,calc(100% - 32px))}
+
+/* V0.8.1: constrain native iOS form controls and compact mobile filters. */
+main,section,form,fieldset,dialog,.select-wrap,.filter-dates>div,.filter-status>div{min-width:0}
+input:not([type=checkbox]),select,textarea{display:block;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+input[type=date]{appearance:none;-webkit-appearance:none;min-inline-size:0;max-inline-size:100%;inline-size:100%;min-height:44px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
+input[type=date]::-webkit-datetime-edit{padding:0;min-width:0}
+input[type=file]{overflow:hidden}
+.filter-dates,.filter-status{display:contents}
+@media(max-width:600px){
+ header{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:14px}header h1{font-size:28px;line-height:1.2}
+ main{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+ section,form{padding:12px}input:not([type=checkbox]),select,textarea{font-size:16px}
+ .history-filters{padding:12px}.history-filters label{font-size:14px;margin:4px 0}.history-filters input,.history-filters select{margin-bottom:4px;padding:8px;min-height:44px}
+ .filter-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.filter-status{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.filter-status button{min-height:44px;margin-bottom:4px;padding:8px 10px;white-space:nowrap}
+ #bottomNav a{min-width:0}#orderFooter{padding-top:10px;padding-bottom:10px}#orderFooter strong{font-size:13px;white-space:nowrap}.footer-actions{min-width:0;gap:5px}.footer-actions button{font-size:13px;padding:9px 7px}
+ dialog{max-width:calc(100% - 24px);max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);padding:16px}
+}
+@media(max-width:350px){.filter-dates{grid-template-columns:minmax(0,1fr)}#orderFooter{padding-left:8px;padding-right:8px}}
+
+/* Fixed vector icons across platforms */
+.qo-icon{width:18px;height:18px;display:inline-block;vertical-align:middle;flex-shrink:0;pointer-events:none}
+button>.qo-icon{margin-right:4px}button[aria-label]>.qo-icon:only-child{margin-right:0}
+#bottomNav a>.qo-icon{width:24px;height:24px}#bottomNav a.active{--icon-bg:#D5E3CE}
+.product button.star .qo-icon{width:25px;height:25px}.product button.star.starred .qo-icon{fill:#D5AC46;stroke:#9A731E}
+.message-symbol .qo-icon,.export-symbol .qo-icon{width:27px;height:27px}
+.category-trigger:after{content:'';width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);top:calc(50% - 5px)}
+input[type=search]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352654D' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px center;background-size:16px;padding-left:34px}
