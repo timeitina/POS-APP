@@ -1,4 +1,4 @@
-const CACHE='quickorder-v0.8.2';
+const CACHE='quickorder-v0.8.3';
 const SHEET='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
 const CORE=['./','index.html','master.html','style.css','db.js','master.js','app.js','excel.js','history.js','edit.js','export.js','backup.js','pwa.js','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);try{const r=await fetch(SHEET,{mode:'no-cors'});if(r.ok||r.type==='opaque')await c.put(SHEET,r);}catch{} })()));

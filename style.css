@@ -42,3 +42,8 @@ button>.qo-icon{margin-right:4px}button[aria-label]>.qo-icon:only-child{margin-r
 .message-symbol .qo-icon,.export-symbol .qo-icon{width:27px;height:27px}
 .category-trigger:after{content:'';width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);top:calc(50% - 5px)}
 input[type=search]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352654D' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px center;background-size:16px;padding-left:34px}
+
+/* V0.8.3: inclusive date ranges, compact mobile layout */
+.filter-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.date-range{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;align-items:end}.date-range>div{min-width:0}.date-range>span{align-self:end;margin-bottom:18px;font-size:13px}.date-range .range-caption{font-size:12px;font-weight:normal;margin:2px 0;color:#52654D}.date-range input[type=date]{padding:7px 5px;min-width:0;width:100%;max-width:100%;font-size:16px}#dateRangeError{color:#914D42;font-size:13px;margin:4px 0 8px}
+@media(max-width:700px){.filter-dates{grid-template-columns:minmax(0,1fr);gap:6px}.history-filters input[type=search]{padding-left:34px}.date-range>span{margin-bottom:15px}}
